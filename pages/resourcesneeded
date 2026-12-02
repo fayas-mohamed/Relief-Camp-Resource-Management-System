@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources Needed</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0fdf4; /* Light Green background */
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background-color: #4caf50; /* Green header */
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        tr:nth-child(even) {
+            background-color: #d4edda; /* Light Green for even rows */
+        }
+
+        td {
+            color: #333;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-8">
+        <h1 class="text-2xl font-bold mb-4">Resources Needed</h1>
+        <p class="mb-4"></p>
+        <table id="campTable" class="table-auto w-full">
+            <thead>
+                <tr>
+                    <th class="px-4 py-2">Camp Address</th>
+                    <th class="px-4 py-2">Food Needed</th>
+                    <th class="px-4 py-2">Food Quantity</th>
+                    <th class="px-4 py-2">Medicine Needed</th>
+                    <th class="px-4 py-2">Medicine Quantity</th>
+                    <th class="px-4 py-2">Other Resources</th>
+                    <th class="px-4 py-2">Other Resources Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Table rows will be dynamically added here -->
+            </tbody>
+        </table>
+        <a href="index.html" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-4 inline-block">Go to Home Page</a>
+        <a href="contribution.html" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mt-4 inline-block">Would like to contribute</a>
+    </div>
+
+    <script>
+        // Function to fetch camp data from local storage and populate the table
+        function populateCampTable() {
+            const campTableBody = document.querySelector('#campTable tbody');
+            campTableBody.innerHTML = ''; // Clear existing table rows
+
+            // Retrieve camp data from local storage
+            let camps = JSON.parse(localStorage.getItem('camps')) || [];
+
+            // Iterate through the camps array and create table rows
+            camps.forEach(camp => {
+                let row = campTableBody.insertRow();
+                let campNameCell = row.insertCell(0);
+                let foodNeededCell = row.insertCell(1);
+                let foodQuantityCell = row.insertCell(2);
+                let medicineNeededCell = row.insertCell(3);
+                let medicineQuantityCell = row.insertCell(4);
+                let otherResourcesCell = row.insertCell(5);
+                let otherResourcesQuantityCell = row.insertCell(6);
+
+                campNameCell.textContent = camp.campName;
+                foodNeededCell.textContent = camp.foodNeeded;
+                foodQuantityCell.textContent = camp.foodQuantity;
+                medicineNeededCell.textContent = camp.medicineNeeded;
+                medicineQuantityCell.textContent = camp.medicineQuantity;
+                otherResourcesCell.textContent = camp.otherResources;
+                otherResourcesQuantityCell.textContent = camp.otherResourcesQuantity;
+            });
+        }
+
+        // Call the function to populate the table when the page loads
+        window.onload = populateCampTable;
+    </script>
+</body>
+</html>
