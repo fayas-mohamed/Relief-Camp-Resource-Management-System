@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Now</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f7f7f7;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23333"><path d="M7 10l5 5 5-5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 12px top 50%;
+            background-size: 16px;
+            padding-right: 30px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+            width: 100%;
+            margin-top: 10px; /* Add space between buttons */
+        }
+
+        button:hover {
+            background-color: #367c39;
+        }
+
+        .resource-group {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+            position: relative; /* For positioning the close button */
+        }
+
+        .resource-group h3 {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            text-align: center;
+            line-height: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            background-color: transparent;
+            color: black;
+        }
+
+        #addResource {
+            margin-bottom: 20px; /* Add space below the Add Resource button */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Make a Donation</h1>
+        <form id="donationForm">
+            <div>
+                <label for="donorName">Your Name</label>
+                <input type="text" id="donorName" placeholder="Enter your name">
+            </div>
+            <div>
+                <label for="phoneNumber">Phone Number</label>
+                <input type="tel" id="phoneNumber" placeholder="Enter your phone number">
+            </div>
+            <div>
+                <label for="campAddress">Camp Address for Donation</label>
+                <input type="text" id="campAddress" placeholder="Enter camp address">
+            </div>
+
+            <div id="resourceContainer">
+                <div class="resource-group">
+                    <h3>Resource 1</h3>
+                    <div>
+                        <label for="resourceType1">Resource Type</label>
+                        <select id="resourceType1" name="resourceType[]" onchange="showSpecificInput(1)">
+                            <option value="food">Food</option>
+                            <option value="medicine">Medicine</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div id="foodName1" style="display: none;">
+                        <label for="foodNameInput1">Food Name</label>
+                        <input type="text" id="foodNameInput1" name="foodName[]" placeholder="Enter food name">
+                    </div>
+                    <div id="medicineName1" style="display: none;">
+                        <label for="medicineNameInput1">Medicine Name</label>
+                        <input type="text" id="medicineNameInput1" name="medicineName[]" placeholder="Enter medicine name">
+                    </div>
+                    <div id="clothingName1" style="display: none;">
+                        <label for="clothingNameInput1">Clothing Name</label>
+                        <input type="text" id="clothingNameInput1" name="clothingName[]" placeholder="Enter clothing name">
+                    </div>
+                    <div id="otherResource1" style="display: none;">
+                        <label for="otherResourceName1">Resource Name</label>
+                        <input type="text" id="otherResourceName1" name="otherResourceName[]" placeholder="Enter resource name">
+                    </div>
+                    <div>
+                        <label for="quantity1">Quantity</label>
+                        <input type="number" id="quantity1" name="quantity[]" placeholder="Enter quantity">
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="addResource">Add Resource</button>
+            <button type="submit">Submit Donation</button>
+            <a href="contribution.html" class="block mt-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded text-center">Return to Contribution Page</a>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const addResourceButton = document.getElementById('addResource');
+            const resourceContainer = document.getElementById('resourceContainer');
+            let resourceCount = 1;
+
+            addResourceButton.addEventListener('click', function () {
+                resourceCount++;
+
+                const resourceGroup = document.createElement('div');
+                resourceGroup.classList.add('resource-group');
+                resourceGroup.innerHTML = `
+                    <h3>Resource ${resourceCount}</h3>
+                    <button type="button" class="close-button" onclick="removeResource(this)">×</button>
+                    <div>
+                        <label for="resourceType${resourceCount}">Resource Type</label>
+                        <select id="resourceType${resourceCount}" name="resourceType[]" onchange="showSpecificInput(${resourceCount})">
+                            <option value="food">Food</option>
+                            <option value="medicine">Medicine</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div id="foodName${resourceCount}" style="display: none;">
+                        <label for="foodNameInput${resourceCount}">Food Name</label>
+                        <input type="text" id="foodNameInput${resourceCount}" name="foodName[]" placeholder="Enter food name">
+                    </div>
+                    <div id="medicineName${resourceCount}" style="display: none;">
+                        <label for="medicineNameInput${resourceCount}">Medicine Name</label>
+                        <input type="text" id="medicineNameInput${resourceCount}" name="medicineName[]" placeholder="Enter medicine name">
+                    </div>
+                    <div id="clothingName${resourceCount}" style="display: none;">
+                        <label for="clothingNameInput${resourceCount}">Clothing Name</label>
+                        <input type="text" id="clothingNameInput${resourceCount}" name="clothingName[]" placeholder="Enter clothing name">
+                    </div>
+                    <div id="otherResource${resourceCount}" style="display: none;">
+                        <label for="otherResourceName${resourceCount}">Resource Name</label>
+                        <input type="text" id="otherResourceName${resourceCount}" name="otherResourceName[]" placeholder="Enter resource name">
+                    </div>
+                    <div>
+                        <label for="quantity${resourceCount}">Quantity</label>
+                        <input type="number" id="quantity${resourceCount}" name="quantity[]" placeholder="Enter quantity">
+                    </div>
+                `;
+
+                resourceContainer.appendChild(resourceGroup);
+            });
+
+            const donationForm = document.getElementById('donationForm');
+            donationForm.addEventListener('submit', function (event) {
+                event.preventDefault(); // Prevent the default form submission
+
+                // Validate form inputs
+                const donorName = document.getElementById('donorName').value;
+                const phoneNumber = document.getElementById('phoneNumber').value;
+                const campAddress = document.getElementById('campAddress').value;
+                const resourceType = document.getElementsByName('resourceType[]');
+                let resourceSelected = false;
+
+                for (let i = 0; i < resourceType.length; i++) {
+                    if (resourceType[i].value) {
+                        resourceSelected = true;
+                        break;
+                    }
+                }
+
+                if (!donorName || !phoneNumber || !campAddress || !resourceSelected) {
+                    alert('Please fill in all the required details.');
+                    return;
+                }
+
+                // Confirmation popup
+                if (confirm("Are you sure you want to submit this donation?")) {
+                    // Collect form data
+                    const formData = new FormData(donationForm);
+                    const donationData = {};
+
+                    // Iterate over form data entries and populate the donationData object
+                    for (const [key, value] of formData.entries()) {
+                        if (donationData[key]) {
+                            if (!Array.isArray(donationData[key])) {
+                                donationData[key] = [donationData[key]];
+                            }
+                            donationData[key].push(value);
+                        } else {
+                            donationData[key] = value;
+                        }
+                    }
+
+                    // Store the donation data in local storage
+                    let donations = JSON.parse(localStorage.getItem('donations')) || [];
+                    donations.push(donationData);
+                    localStorage.setItem('donations', JSON.stringify(donations));
+
+                    // Optionally, reset the form after submission
+                    donationForm.reset();
+                } else {
+                    // Do nothing if the user cancels
+                    alert("Donation submission cancelled.");
+                }
+            });
+        });
+
+        function removeResource(button) {
+            const resourceGroup = button.parentNode;
+            resourceGroup.parentNode.removeChild(resourceGroup);
+        }
+
+        function showSpecificInput(resourceNumber) {
+            const resourceType = document.getElementById(`resourceType${resourceNumber}`);
+            const foodNameDiv = document.getElementById(`foodName${resourceNumber}`);
+            const medicineNameDiv = document.getElementById(`medicineName${resourceNumber}`);
+            const clothingNameDiv = document.getElementById(`clothingName${resourceNumber}`);
+            const otherResourceDiv = document.getElementById(`otherResource${resourceNumber}`);
+
+            foodNameDiv.style.display = 'none';
+            medicineNameDiv.style.display = 'none';
+            clothingNameDiv.style.display = 'none';
+            otherResourceDiv.style.display = 'none';
+
+            if (resourceType.value === 'food') {
+                foodNameDiv.style.display = 'block';
+            } else if (resourceType.value === 'medicine') {
+                medicineNameDiv.style.display = 'block';
+            } else if (resourceType.value === 'clothing') {
+                clothingNameDiv.style.display = 'block';
+            }
+             else if (resourceType.value === 'other') {
+                otherResourceDiv.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
