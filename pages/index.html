@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relief Camp Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1615874955447-91baef692973?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            text-align: center;
+            padding: 150px 0;
+            background-color: #008000; /* Dark bright green overlay */
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .features {
+            padding: 50px 0;
+            text-align: center;
+            background-color: #c6e4be; /* Darker light green background */
+        }
+
+        .features h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #155724; /* Dark green for headings */
+        }
+
+        .features p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #155724; /* Dark green for paragraphs */
+        }
+
+        .feature-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+            height: 200px; /* setting a default height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #155724; /* Dark green for headings */
+        }
+
+        .feature-card p {
+            font-size: 1rem;
+            color: #3d8b40; /* Slightly darker green */
+        }
+
+        .objectives {
+            background-color: #d0e8cf; /* Lighter dark green background */
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .objectives h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #155724; /* Dark green for headings */
+        }
+
+        .objective-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+        }
+
+        .objective-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #155724; /* Dark green for headings */
+        }
+
+        .objective-card p {
+            font-size: 1rem;
+            color: #3d8b40; /* Slightly darker green */
+        }
+
+        .cta {
+            background-color: #1e6043; /* A darker green */
+            color: #fff;
+            text-align: center;
+            padding: 70px 0;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .footer {
+            background-color: #2b6747; /* Darker green for the footer */
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .hero a {
+            border-width: 2px; /* Reduced border size */
+        }
+
+        /* Styles for the contact number popup */
+        .contact-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            text-align: center;
+        }
+
+        .contact-popup i {
+            font-size: 2em;
+            color: #218838; /* Darker green */
+            margin-bottom: 10px;
+        }
+
+        .contact-popup p {
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        /* Add navigation bar styles */
+        .navbar {
+            background-color: #333;
+            overflow: hidden;
+        }
+
+        .navbar a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+
+        .navbar a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="admin_login.html">Camp Management</a>
+        <a href="resources_needed.html">Resources Needed</a>
+        <a href="learn_more.html">Learn More</a>
+        <a href="contribution.html">Contribution</a>
+        <a href="donation.html">Donation</a>
+        <a href="collections.html">Collections</a>
+    </div>
+
+    <div class="hero">
+        <div class="container mx-auto">
+            <h1 class="text-5xl font-bold mb-5">Relief Camp Resource Management</h1>
+            <p class="text-xl mb-10">Efficient management and coordination of relief camps during emergencies</p>
+            <a href="learn_more.html" class="bg-transparent border border-white hover:border-blue-500 text-white font-bold py-2 px-4 rounded">Learn More</a>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-semibold mb-5">Key Features</h2>
+            <p class="text-gray-600 mb-10">Comprehensive tools for managing relief camps effectively</p>
+            <div class="flex flex-wrap justify-center">
+                <div class="w-full md:w-1/3 px-4">
+                    <div class="bg-white rounded-lg shadow-md p-6 mb-4 feature-card">
+                        <a href="admin_login.html"><h3 class="text-xl font-semibold mb-3">Camp Management</h3></a>
+                        <p class="text-gray-500">Efficiently manage multiple relief camps with real-time monitoring and resource allocation</p>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/3 px-4">
+                    <div class="bg-white rounded-lg shadow-md p-6 mb-4 feature-card">
+                        <a href="resources_needed.html"><h3 class="text-xl font-semibold mb-3">Resources Needed</h3></a>
+                        <p class="text-gray-500">Information about the needs</p>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/3 px-4">
+                    <div class="bg-white rounded-lg shadow-md p-6 mb-4 feature-card">
+                        <h3 class="text-xl font-semibold mb-3">Resource Tracking</h3>
+                        <p class="text-gray-500">Track and manage supplies, inventory, and resource distribution</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="objectives">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-semibold mb-5">Our Objectives</h2>
+            <div class="flex flex-wrap justify-center">
+                <div class="w-full md:w-1/2 px-4">
+                    <div class="bg-white rounded-lg shadow-md p-6 mb-4">
+                        <h3 class="text-xl font-semibold mb-3">Streamlined Management</h3>
+                        <p class="text-gray-500">Implement an efficient system for managing relief camps during emergencies</p>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 px-4">
+                    <div class="bg-white rounded-lg shadow-md p-6 mb-4">
+                        <h3 class="text-xl font-semibold mb-3">Enhanced Security</h3>
+                        <p class="text-gray-500">Ensure safety and security of camp residents through proper monitoring</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-semibold mb-5">Ready to Get Started?</h2>
+            <p class="text-xl mb-10">Contact us to learn more about implementing the Relief Camp Management System</p>
+            <button onclick="showContact()" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Contact Us</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container mx-auto">
+            <p>&copy; 2025 Relief Camp Management System. All rights reserved.</p>
+        </div>
+    </div>
+
+    <!-- Contact Number Popup -->
+    <div id="contactPopup" class="contact-popup" style="display: none;">
+        <i class="fas fa-phone"></i>
+        <p>923XXXXXXX</p>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay" style="display: none;"></div>
+
+    <script>
+        function showContact() {
+            document.getElementById('contactPopup').style.display = 'block';
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        // Close the popup when clicking outside of it
+        document.getElementById('overlay').addEventListener('click', function() {
+            document.getElementById('contactPopup').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>
