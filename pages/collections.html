@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Collections</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        #donationsTable {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        #donationsTable th, #donationsTable td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        #donationsTable th {
+            background-color: #f2f2f2;
+        }
+        .donor-name {
+            min-width: 150px;
+        }
+        .phone-number {
+            min-width: 120px;
+        }
+        .camp-address {
+            min-width: 200px;
+        }
+        .resource-type {
+            min-width: 120px;
+        }
+        .resource-name {
+            min-width: 150px;
+        }
+        .quantity {
+            min-width: 80px;
+        }
+        .actions {
+            min-width: 100px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-8">
+        <h1 class="text-3xl font-semibold mb-4">Donation Collections</h1>
+        <table id="donationsTable" class="table-auto w-full">
+            <thead>
+                <tr>
+                    <th class="px-4 py-2 donor-name">Donor Name</th>
+                    <th class="px-4 py-2 phone-number">Phone Number</th>
+                    <th class="px-4 py-2 camp-address">Camp Address</th>
+                    <th class="px-4 py-2 resource-type">Resource Type</th>
+                    <th class="px-4 py-2 resource-name">Resource Name</th>
+                    <th class="px-4 py-2 quantity">Quantity</th>
+                    <th class="px-4 py-2 actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+        <a href="dashboard.html" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+            Return to Dashboard
+        </a>
+    </div>
+
+    <script>
+        // Function to delete a donation
+        function deleteDonation(donationIndex, resourceIndex) {
+            let donations = JSON.parse(localStorage.getItem('donations')) || [];
+            
+            // Find the donation object at donationIndex
+            let donation = donations[donationIndex];
+            
+            // If the donation object exists
+            if (donation) {
+                // Ensure that the properties are arrays before filtering
+                if (!Array.isArray(donation['resourceType[]'])) {
+                    donation['resourceType[]'] = [donation['resourceType[]']];
+                }
+                if (!Array.isArray(donation['otherResourceName[]'])) {
+                    donation['otherResourceName[]'] = [donation['otherResourceName[]']];
+                }
+                if (!Array.isArray(donation['quantity[]'])) {
+                    donation['quantity[]'] = [donation['quantity[]']];
+                }
+                if (!Array.isArray(donation['foodName[]'])) {
+                    donation['foodName[]'] = [donation['foodName[]']];
+                }
+                if (!Array.isArray(donation['medicineName[]'])) {
+                    donation['medicineName[]'] = [donation['medicineName[]']];
+                }
+                if (!Array.isArray(donation['clothingName[]'])) {
+                    donation['clothingName[]'] = [donation['clothingName[]']];
+                }
+
+                // Filter out the resource at resourceIndex
+                donation['resourceType[]'] = donation['resourceType[]'].filter((_, i) => i !== resourceIndex);
+                donation['otherResourceName[]'] = donation['otherResourceName[]'].filter((_, i) => i !== resourceIndex);
+                donation['quantity[]'] = donation['quantity[]'].filter((_, i) => i !== resourceIndex);
+                donation['foodName[]'] = donation['foodName[]'].filter((_, i) => i !== resourceIndex);
+                donation['medicineName[]'] = donation['medicineName[]'].filter((_, i) => i !== resourceIndex);
+                donation['clothingName[]'] = donation['clothingName[]'].filter((_, i) => i !== resourceIndex);
+
+                // Remove the donation if all resources are deleted
+                if (donation['resourceType[]'].length === 0) {
+                    donations.splice(donationIndex, 1);
+                }
+
+                // Update local storage
+                localStorage.setItem('donations', JSON.stringify(donations));
+                populateTable();
+            }
+        }
+
+        // Function to populate the table with donation data
+        function populateTable() {
+            const donationsTableBody = document.getElementById('donationsTable').getElementsByTagName('tbody')[0];
+            let donations = JSON.parse(localStorage.getItem('donations')) || [];
+            donationsTableBody.innerHTML = ''; // Clear existing table rows
+
+            donations.forEach((donation, donationIndex) => {
+                // Ensure that resourceType, otherResourceName, and quantity are arrays
+                const resourceType = Array.isArray(donation['resourceType[]']) ? donation['resourceType[]'] : [donation['resourceType[]']];
+                const otherResourceName = Array.isArray(donation['otherResourceName[]']) ? donation['otherResourceName[]'] : [donation['otherResourceName[]']];
+                const quantity = Array.isArray(donation['quantity[]']) ? donation['quantity[]'] : [donation['quantity[]']];
+                const foodName = Array.isArray(donation['foodName[]']) ? donation['foodName[]'] : [donation['foodName[]']];
+                const medicineName = Array.isArray(donation['medicineName[]']) ? donation['medicineName[]'] : [donation['medicineName[]']];
+                const clothingName = Array.isArray(donation['clothingName[]']) ? donation['clothingName[]'] : [donation['clothingName[]']];
+
+                // Determine the number of rows needed based on the length of the arrays
+                const numRows = Math.max(resourceType.length, otherResourceName.length, quantity.length, foodName.length, medicineName.length, clothingName.length);
+
+                for (let resourceIndex = 0; resourceIndex < numRows; resourceIndex++) {
+                    let row = donationsTableBody.insertRow();
+                    let donorNameCell = row.insertCell(0);
+                    let phoneNumberCell = row.insertCell(1);
+                    let campAddressCell = row.insertCell(2);
+                    let resourceTypeCell = row.insertCell(3);
+                    let resourceNameCell = row.insertCell(4);
+                    let quantityCell = row.insertCell(5);
+                    let actionsCell = row.insertCell(6);
+
+                    // Populate the cells with data, handling undefined values
+                    donorNameCell.innerHTML = donation.donorName || '';
+                    phoneNumberCell.innerHTML = donation.phoneNumber || '';
+                    campAddressCell.innerHTML = donation.campAddress || '';
+
+                    let resourceTypeVal = resourceType[resourceIndex] || '';
+                    let resourceNameVal = '';
+
+                    if (resourceTypeVal === 'food') {
+                        resourceNameVal = foodName[resourceIndex] || '';
+                    } else if (resourceTypeVal === 'medicine') {
+                        resourceNameVal = medicineName[resourceIndex] || '';
+                    } else if (resourceTypeVal === 'clothing') {
+                        resourceNameVal = clothingName[resourceIndex] || '';
+                    } else {
+                        resourceNameVal = otherResourceName[resourceIndex] || '';
+                    }
+
+                    resourceTypeCell.innerHTML = resourceTypeVal;
+                    resourceNameCell.innerHTML = resourceNameVal;
+                    quantityCell.innerHTML = quantity[resourceIndex] || '';
+                    actionsCell.innerHTML = `<button class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" onclick="deleteDonation(${donationIndex}, ${resourceIndex})">Delete</button>`;
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initial population of the table
+            populateTable();
+        });
+    </script>
+</body>
+</html>
