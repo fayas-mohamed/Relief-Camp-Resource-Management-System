@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 h-screen">
+    <div class="container mx-auto p-8">
+        <div class="flex justify-between items-center mb-4">
+            <h1 class="text-3xl font-semibold">Admin Dashboard</h1>
+            <a href="index.html" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                Go to Home Page
+            </a>
+        </div>
+
+        <div class="mb-4">
+            <h2 class="text-2xl font-semibold mb-2">Add New Camp</h2>
+            <form id="addCampForm" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="campName">
+                        Camp Address
+                    </label>
+                    <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="campName" type="text" placeholder="Enter camp address">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="foodNeeded">
+                        Food Needed</label>
+                    <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="foodNeeded" type="text" placeholder="Enter food requirements">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="foodQuantity">
+                        Food Quantity
+                    </label>
+                    <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="foodQuantity" type="number" placeholder="Enter food quantity">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="medicineNeeded">
+                        Medicine Needed
+                    </label>
+                    <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="medicineNeeded" type="text" placeholder="Enter medicine requirements">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="medicineQuantity">
+                        Medicine Quantity
+                    </label>
+                    <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="medicineQuantity" type="number" placeholder="Enter medicine quantity">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="otherResources">
+                        Other Resources Needed
+                    </label>
+                    <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="otherResources" type="text" placeholder="Enter other resource requirements">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="otherResourcesQuantity">
+                        Other Resources Quantity
+                    </label>
+                    <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="otherResourcesQuantity" type="number" placeholder="Enter quantity">
+                </div>
+                <div class="flex items-center justify-between">
+                    <button class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="button" onclick="addCamp()">
+                        Add Camp
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div>
+            <h2 class="text-2xl font-semibold mb-2">Camp Resources</h2>
+            <table id="campTable" class="table-auto w-full">
+                <thead>
+                    <tr>
+                        <th class="px-4 py-2">Camp Address</th>
+                        <th class="px-4 py-2">Food Needed</th>
+                        <th class="px-4 py-2">Food Quantity</th>
+                        <th class="px-4 py-2">Medicine Needed</th>
+                        <th class="px-4 py-2">Medicine Quantity</th>
+                        <th class="px-4 py-2">Other Resources</th>
+                        <th class="px-4 py-2">Other Resources Quantity</th>
+                        <th class="px-4 py-2">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <a href="collections.html" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                View Donations
+            </a>
+        </div>
+    </div>
+
+    <script>
+        let camps = JSON.parse(localStorage.getItem('camps')) || [];
+        let editingIndex = -1;
+
+        updateCampTable();
+
+        function addCamp() {
+            const campName = document.getElementById('campName').value;
+            if (campName.trim() === '') {
+                alert('Camp Address cannot be empty!');
+                return;
+            }
+
+            const foodNeeded = document.getElementById('foodNeeded').value;
+            const foodQuantity = document.getElementById('foodQuantity').value;
+            const medicineNeeded = document.getElementById('medicineNeeded').value;
+            const medicineQuantity = document.getElementById('medicineQuantity').value;
+            const otherResources = document.getElementById('otherResources').value;
+            const otherResourcesQuantity = document.getElementById('otherResourcesQuantity').value;
+
+            const camp = {
+                campName: campName,
+                foodNeeded: foodNeeded,
+                foodQuantity: foodQuantity,
+                medicineNeeded: medicineNeeded,
+                medicineQuantity: medicineQuantity,
+                otherResources: otherResources,
+                otherResourcesQuantity: otherResourcesQuantity
+            };
+
+            if (editingIndex === -1) {
+                camps.push(camp);
+            } else {
+                camps[editingIndex] = camp;
+                editingIndex = -1;
+            }
+
+            // Store camps array in local storage
+            localStorage.setItem('camps', JSON.stringify(camps));
+
+            updateCampTable();
+            document.getElementById('addCampForm').reset();
+        }
+
+        function updateCampTable() {
+            const campTableBody = document.getElementById('campTable').getElementsByTagName('tbody')[0];
+            campTableBody.innerHTML = '';
+
+            for (let i = 0; i < camps.length; i++) {
+                const camp = camps[i];
+                let row = campTableBody.insertRow();
+
+                let campNameCell = row.insertCell(0);
+                let foodNeededCell = row.insertCell(1);
+                let foodQuantityCell = row.insertCell(2);
+                let medicineNeededCell = row.insertCell(3);
+                let medicineQuantityCell = row.insertCell(4);
+                let otherResourcesCell = row.insertCell(5);
+                let otherResourcesQuantityCell = row.insertCell(6);
+                let actionsCell = row.insertCell(7);
+
+                campNameCell.innerHTML = camp.campName;
+                foodNeededCell.innerHTML = camp.foodNeeded;
+                foodQuantityCell.innerHTML = camp.foodQuantity;
+                medicineNeededCell.innerHTML = camp.medicineNeeded;
+                medicineQuantityCell.innerHTML = camp.medicineQuantity;
+                otherResourcesCell.innerHTML = camp.otherResources;
+                otherResourcesQuantityCell.innerHTML = camp.otherResourcesQuantity;
+                actionsCell.innerHTML = `
+                    <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mr-2" onclick="editCamp(${i})">Edit</button>
+                    <button class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" onclick="deleteCamp(${i})">Delete</button>
+                `;
+            }
+        }
+
+        function editCamp(index) {
+            editingIndex = index;
+            const camp = camps[index];
+
+            document.getElementById('campName').value = camp.campName;
+            document.getElementById('foodNeeded').value = camp.foodNeeded;
+            document.getElementById('foodQuantity').value = camp.foodQuantity;
+            document.getElementById('medicineNeeded').value = camp.medicineNeeded;
+            document.getElementById('medicineQuantity').value = camp.medicineQuantity;
+            document.getElementById('otherResources').value = camp.otherResources;
+            document.getElementById('otherResourcesQuantity').value = camp.otherResourcesQuantity;
+
+            // Scroll to the top of the form
+            document.getElementById('addCampForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function deleteCamp(index) {
+            camps.splice(index, 1);
+            // Update local storage after deleting a camp
+            localStorage.setItem('camps', JSON.stringify(camps));
+            updateCampTable();
+        }
+    </script>
+</body>
+</html>
